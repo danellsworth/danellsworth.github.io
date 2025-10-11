@@ -15,7 +15,7 @@
 #main > .posts > article .image.fit {
     height: 250px;
     overflow: hidden;
-    margin: 1.5rem 0;
+    margin: 0.75rem 0 1.5rem 0; /* Reduced top margin for tighter spacing */
     flex-shrink: 0; /* Prevent image from shrinking */
 }
 
@@ -28,10 +28,11 @@
 
 /* Give titles consistent minimum height for alignment */
 #main > .posts > article h2 {
-    min-height: 4em;
+    min-height: 3.2em;
     display: flex;
-    align-items: flex-start;
-    margin-bottom: 1rem;
+    align-items: center; /* Center text vertically */
+    margin-bottom: 0.5rem; /* Reduced bottom margin */
+    line-height: 1.4; /* Tighter line height for better spacing */
 }
 
 /* Standardize header height including date */
@@ -63,12 +64,26 @@
    FEATURED PROJECT IMPROVEMENTS
    =========================== */
 
-/* Better spacing for featured project */
+/* More compact spacing for featured project */
 #main > .post.featured {
-    padding: 6rem 6rem 4rem 6rem;
+    padding: 4rem 6rem 3rem 6rem;
 }
 
-/* Cleaner featured image */
+/* Compact featured image - centered and smaller */
+#main > .post.featured .image.featured-compact {
+    max-width: 500px;
+    margin: 1.5rem auto;
+    display: block;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+#main > .post.featured .image.featured-compact img {
+    width: 100%;
+    height: auto;
+}
+
+/* Cleaner featured image (for .image.main if used) */
 #main > .post.featured .image.main {
     margin: 2rem 0;
     border-radius: 4px;
@@ -77,13 +92,22 @@
 
 @media screen and (max-width: 1280px) {
     #main > .post.featured {
-        padding: 4rem 4rem 3rem 4rem;
+        padding: 3rem 4rem 2.5rem 4rem;
+    }
+    
+    #main > .post.featured .image.featured-compact {
+        max-width: 450px;
     }
 }
 
 @media screen and (max-width: 736px) {
     #main > .post.featured {
-        padding: 3rem 2rem 2rem 2rem;
+        padding: 2.5rem 2rem 2rem 2rem;
+    }
+    
+    #main > .post.featured .image.featured-compact {
+        max-width: 100%;
+        margin: 1rem auto;
     }
 }
 
@@ -137,11 +161,13 @@ header > .date {
     /* Smaller image height on tablets */
     #main > .posts > article .image.fit {
         height: 220px;
+        margin: 0.5rem 0 1.25rem 0;
     }
     
     /* Reduce title min-height on smaller screens */
     #main > .posts > article h2 {
-        min-height: 3.5em;
+        min-height: 3em;
+        margin-bottom: 0.5rem;
     }
     
     /* Adjust content min-height */
@@ -155,13 +181,13 @@ header > .date {
     #main > .posts > article .image.fit {
         height: 200px;
         max-width: 500px;
-        margin-left: auto;
-        margin-right: auto;
+        margin: 0.5rem auto 1rem auto;
     }
     
     /* Remove min-height on mobile for natural flow */
     #main > .posts > article h2 {
         min-height: auto;
+        margin-bottom: 0.5rem;
     }
     
     /* Remove content min-height on mobile */
