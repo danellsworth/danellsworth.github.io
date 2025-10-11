@@ -13,7 +13,7 @@
 
 /* Standardize all project images to same height */
 #main > .posts > article .image.fit {
-    height: 250px;
+    height: 300px; /* Increased from 250px for less cropping */
     overflow: hidden;
     margin: 0.75rem 0 1.5rem 0; /* Reduced top margin for tighter spacing */
     flex-shrink: 0; /* Prevent image from shrinking */
@@ -160,7 +160,7 @@ header > .date {
 @media screen and (max-width: 980px) {
     /* Smaller image height on tablets */
     #main > .posts > article .image.fit {
-        height: 220px;
+        height: 270px; /* Increased from 220px */
         margin: 0.5rem 0 1.25rem 0;
     }
     
@@ -179,7 +179,7 @@ header > .date {
 @media screen and (max-width: 736px) {
     /* Stack cards on mobile - smaller images */
     #main > .posts > article .image.fit {
-        height: 200px;
+        height: 240px; /* Increased from 200px */
         max-width: 500px;
         margin: 0.5rem auto 1rem auto;
     }
