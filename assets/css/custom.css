@@ -8,6 +8,7 @@
 #main > .posts > article {
     display: flex;
     flex-direction: column;
+    height: 100%; /* Ensure all cards stretch to same height in grid */
 }
 
 /* Standardize all project images to same height */
@@ -15,6 +16,7 @@
     height: 250px;
     overflow: hidden;
     margin: 1.5rem 0;
+    flex-shrink: 0; /* Prevent image from shrinking */
 }
 
 #main > .posts > article .image.fit img {
@@ -26,21 +28,34 @@
 
 /* Give titles consistent minimum height for alignment */
 #main > .posts > article h2 {
-    min-height: 3.5em;
+    min-height: 4em;
     display: flex;
     align-items: flex-start;
     margin-bottom: 1rem;
 }
 
+/* Standardize header height including date */
+#main > .posts > article header {
+    flex-shrink: 0; /* Keep header from compressing */
+}
+
 /* Ensure description paragraphs have consistent spacing */
 #main > .posts > article p {
     margin-bottom: 1rem;
+    flex-grow: 0;
+}
+
+/* Create a content wrapper that can grow */
+#main > .posts > article p:first-of-type {
+    flex-grow: 1;
+    min-height: 4em; /* Ensure minimum space for description */
 }
 
 /* Push action buttons to bottom of cards */
 #main > .posts > article .actions {
     margin-top: auto;
-    padding-top: 1rem;
+    padding-top: 1.5rem;
+    flex-shrink: 0; /* Keep buttons from compressing */
 }
 
 
@@ -126,7 +141,12 @@ header > .date {
     
     /* Reduce title min-height on smaller screens */
     #main > .posts > article h2 {
-        min-height: 3em;
+        min-height: 3.5em;
+    }
+    
+    /* Adjust content min-height */
+    #main > .posts > article p:first-of-type {
+        min-height: 3.5em;
     }
 }
 
@@ -141,6 +161,11 @@ header > .date {
     
     /* Remove min-height on mobile for natural flow */
     #main > .posts > article h2 {
+        min-height: auto;
+    }
+    
+    /* Remove content min-height on mobile */
+    #main > .posts > article p:first-of-type {
         min-height: auto;
     }
 }
