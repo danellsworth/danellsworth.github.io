@@ -71,10 +71,20 @@
 
 /* Fix text alignment for featured section */
 #main > .post.featured p {
-    text-align: left; /* Override justified text */
-    max-width: 900px;
+    text-align: center; /* Center all text */
+    max-width: 850px;
     margin-left: auto;
     margin-right: auto;
+    line-height: 1.8;
+}
+
+/* Center the title */
+#main > .post.featured header.major {
+    text-align: center;
+}
+
+#main > .post.featured header.major h3 {
+    margin-bottom: 0;
 }
 
 /* Compact featured image - centered and smaller */
@@ -89,7 +99,8 @@
 
 /* Adjust header spacing when it comes after image */
 #main > .post.featured header.major {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.75rem;
+    margin-top: 0.5rem;
 }
 
 #main > .post.featured .image.featured-compact img {
@@ -100,9 +111,14 @@
 /* Better spacing for Skills Used paragraph */
 #main > .post.featured p:last-of-type {
     margin-top: 1.5rem;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.75rem;
     font-size: 0.95em;
     opacity: 0.9;
+}
+
+/* Center the action buttons */
+#main > .post.featured .actions {
+    justify-content: center;
 }
 
 /* Cleaner featured image (for .image.main if used) */
@@ -133,11 +149,11 @@
     
     #main > .post.featured .image.featured-compact {
         max-width: 100%;
-        margin: 1rem auto 1.5rem auto;
+        margin: 0 auto 1.5rem auto;
     }
     
     #main > .post.featured p {
-        text-align: left;
+        text-align: center;
         max-width: 100%;
     }
 }
