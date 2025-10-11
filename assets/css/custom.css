@@ -69,18 +69,40 @@
     padding: 4rem 6rem 3rem 6rem;
 }
 
+/* Fix text alignment for featured section */
+#main > .post.featured p {
+    text-align: left; /* Override justified text */
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
 /* Compact featured image - centered and smaller */
 #main > .post.featured .image.featured-compact {
-    max-width: 500px;
-    margin: 1.5rem auto;
+    max-width: 600px; /* Increased from 500px */
+    margin: 0 auto 2rem auto; /* No top margin since image is now first */
     display: block;
     border-radius: 4px;
     overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Add subtle shadow */
+}
+
+/* Adjust header spacing when it comes after image */
+#main > .post.featured header.major {
+    margin-bottom: 1.5rem;
 }
 
 #main > .post.featured .image.featured-compact img {
     width: 100%;
     height: auto;
+}
+
+/* Better spacing for Skills Used paragraph */
+#main > .post.featured p:last-of-type {
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.95em;
+    opacity: 0.9;
 }
 
 /* Cleaner featured image (for .image.main if used) */
@@ -96,7 +118,11 @@
     }
     
     #main > .post.featured .image.featured-compact {
-        max-width: 450px;
+        max-width: 550px;
+    }
+    
+    #main > .post.featured p {
+        max-width: 100%;
     }
 }
 
@@ -107,7 +133,12 @@
     
     #main > .post.featured .image.featured-compact {
         max-width: 100%;
-        margin: 1rem auto;
+        margin: 1rem auto 1.5rem auto;
+    }
+    
+    #main > .post.featured p {
+        text-align: left;
+        max-width: 100%;
     }
 }
 
