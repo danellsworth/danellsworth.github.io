@@ -1,213 +1,373 @@
-<!DOCTYPE HTML>
-<!--
-	Massively by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Dan Ellsworth's Portfolio Website</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<link rel="stylesheet" href="assets/css/custom.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dan Ellsworth portfolio</title>
+<meta name="claude:search" content="A one-page developer portfolio concept for Dan Ellsworth. Choosing a project from the list rearranges the same 420 dots into a new chart: a stock forecast, a payroll scatter, a ball field, a flaring sun or a tweet timeline, and changes the page's color. The dots can be pushed aside, picked up and thrown, and each chart recalculates as they move. Below, three steps (organize, model, deliver) each show a small dot chart that redraws itself and the tools he uses there. Then come a bio with a mountain photo, and contact links. Built with D3 and SVG.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<style>
+/* --field, --on and --accent follow the open project (set in script). Everything below the hero stays quiet. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101722);--ink:light-dark(#16203a,#eef2f8);--soft:light-dark(#525c74,#aab4c6);--rule:light-dark(#d9dee8,#2c3749);--field:#5fd9e2;--on:#101a33;--accent:#5a22e8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:clamp(32px,4vw,46px);line-height:1.05;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:2px}
+.wrap{width:min(1320px,100%);margin-inline:auto;padding-inline:clamp(18px,4vw,56px)}
+.field{background:var(--field);color:var(--on);transition:background-color .7s,color .4s}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
 
-		<!-- Wrapper -->
-			<div id="wrapper" class="fade-in">
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:72px;font-weight:500}
+.top a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}.top a:hover{text-decoration:underline}
+.top>a{font-weight:800}.top nav{display:flex;gap:clamp(14px,2.4vw,34px)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;column-gap:clamp(28px,5vw,80px);min-height:calc(100svh - 72px);padding-block:clamp(16px,3vh,40px) 40px}
+h1{font-size:clamp(34px,3.7vw,54px);line-height:1.04;font-weight:800;letter-spacing:-.03em;text-wrap:balance;margin-bottom:clamp(22px,4vh,44px)}
+.pic{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;position:sticky;top:0;align-self:start;height:calc(100svh - 112px);min-height:520px;max-height:860px}
+.pic svg{flex:1;width:100%;min-height:0;display:block;overflow:visible;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.pic svg *{pointer-events:none}.pic circle{transition:fill .4s,opacity .4s}
+.pic text{font:500 15px "Schibsted Grotesk",system-ui,sans-serif;fill:var(--on)}
+.pic p{font-size:15px;line-height:1.45;max-width:60ch;min-height:4.4em;padding-top:12px}
+.list{list-style:none;align-self:start;margin:0;padding:0;border-bottom:1px solid color-mix(in srgb,var(--on) 35%,transparent)}
+.list li{border-top:1px solid color-mix(in srgb,var(--on) 35%,transparent)}
+.list h3{font:inherit}
+.list button{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;cursor:pointer;font-size:clamp(19px,1.6vw,23px);line-height:1.25;font-weight:700;letter-spacing:-.01em}
+.list button span{font-size:15px;font-weight:500;letter-spacing:0}
+.list button:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.list button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.more{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1),visibility .45s}
+.open .more{grid-template-rows:1fr;visibility:visible}
+.more>div{overflow:hidden}
+.more p{max-width:54ch;padding-bottom:10px;font-size:16px}
+.more .go{display:inline-flex;align-items:center;min-height:44px;margin:2px 0 20px;padding:0 20px;background:var(--on);color:var(--field);font-weight:700;text-decoration:none;border-radius:3px}
+.more .go:focus-visible{outline:2px solid var(--field);outline-offset:-6px}.more .go:hover{text-decoration:underline}
+@media(max-width:900px){
+  .hero{display:block;padding-top:8px;min-height:0}
+  .pic{height:min(47svh,410px);min-height:290px;background:var(--field);transition:background-color .7s;z-index:1;margin-bottom:10px;padding-bottom:8px}
+  .list button{scroll-margin-top:calc(min(47svh,410px) + 10px)}
+  .pic p{font-size:14px;min-height:4.5em;padding-top:6px}.pic text{font-size:13px}
+}
+@media(max-width:420px){.top nav a:nth-child(1){display:none}.top{gap:12px;font-size:15px}.top>a{font-size:17px;white-space:nowrap}.top nav{gap:12px}}
+</style>
+<div class="field">
+  <header class="wrap top"><a href="#top" id="top">Dan Ellsworth</a>
+    <nav aria-label="Main"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+  <main class="wrap hero" id="work">
+    <h1>I build software that makes data easier to understand.</h1>
+    <div class="pic"><svg id="viz" role="img" aria-labelledby="cap"></svg><p id="cap" aria-live="polite"></p></div>
+    <ul class="list" id="list"></ul>
+  </main>
+</div>
 
-				<!-- Intro -->
-					<div id="intro">
-						<h1>Portfolio </h1>
-						<p>A showcase of my projects and abilities.</p>
-						<ul class="actions">
-							<li><a href="#header" class="button icon solid solo fa-arrow-down scrolly">Continue</a></li>
-						</ul>
-					</div>
+<style>
+.exp{padding-block:clamp(64px,9vw,120px);--a:light-dark(#1b4fd1,#8db1ff);--gap:clamp(28px,4vw,64px)}
+.exp h2{max-width:18ch}
+.exp>p{max-width:60ch;margin-top:18px;color:var(--soft)}
+.tools{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.tools li{padding:5px 10px;border:1px solid var(--rule);border-radius:3px;font-size:15px;line-height:1.3}
+.steps{margin-top:clamp(36px,5vw,56px)}
+.step{display:grid;grid-template-columns:128px minmax(0,1fr);column-gap:18px;align-items:center;border-top:1px solid var(--rule)}
+.fig{cursor:pointer}.fig svg{display:block;width:100%;height:auto;overflow:visible}
+.fig circle{fill:var(--ink);transition:fill .4s}.fig circle.hi{fill:var(--a)}
+.fig path{fill:none;stroke:var(--a);stroke-width:2;stroke-linecap:round}
+.step h3{padding:16px 0 14px;font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-.015em;cursor:default}
+.step h3 i{font-style:normal;color:var(--a);margin-right:.4em}
+.step h3 span{display:block;margin-top:5px;font-size:15px;line-height:1.4;font-weight:400;letter-spacing:0;color:var(--soft)}
+.step>.tools{grid-column:1/-1;padding-bottom:20px}
+.every{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding-top:clamp(20px,3vw,28px);border-top:1px solid var(--rule);font-size:15px;font-weight:700}
+.every li{font-weight:400}
+@media(min-width:900px){
+  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap);margin-bottom:clamp(16px,2.4vw,28px)}
+  .step{display:contents}
+  .step>.fig{grid-row:1;position:relative;padding:0 6% 18px}
+  .step:not(:last-child)>.fig::after{content:"\2192";position:absolute;left:100%;top:calc(50% - 9px);width:var(--gap);text-align:center;font-size:22px;line-height:1;transform:translateY(-50%);color:var(--soft)}
+  .step>h3{grid-row:2;border-top:3px solid var(--ink)}
+  .step>.tools{grid-row:3;align-content:start}
+  .step:nth-child(1)>*{grid-column:1}.step:nth-child(2)>*{grid-column:2}.step:nth-child(3)>*{grid-column:3}
+}
+</style>
+<section class="wrap exp" id="skills" aria-labelledby="ex">
+  <h2 id="ex">From raw data to a decision</h2>
+  <p>I help clients organize their data into something they can trust, understand and act on. Here are the steps along the way, and the tools I’ve used at each one.</p>
+  <div class="steps" id="steps"></div>
+  <div class="every" id="every"></div>
+</section>
 
-				<!-- Header -->
-					<header id="header">
-						<a href="index.html" class="logo">PORTFOLIO</a>
-					</header>
+<style>
+.about{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:light-dark(#e8edf3,#18212f)}
+.about img{width:100%;height:100%;min-height:380px;max-height:760px;object-fit:cover;object-position:46% 60%;display:block}
+.about div{padding:clamp(36px,5vw,84px) clamp(18px,4.5vw,72px);align-self:center;max-width:640px}
+.about p{margin-top:20px}
+@media(max-width:900px){.about{grid-template-columns:minmax(0,1fr)}.about img{height:auto;aspect-ratio:6/5;min-height:0}}
+</style>
+<section class="about" id="about" aria-labelledby="ab">
+  <img src="dan.jpg" alt="Dan smiling with a hiking backpack, in front of a pine forest and a rocky slope">
+  <div><h2 id="ab">Data + Design</h2>
+    <p>I’ve come to realize that design matters at both ends of data work. A thoughtful pipeline makes everything built on top of it easier. A cluttered dashboard gets ignored, no matter how many useful metrics are on the page.</p>
+    <p>I love projects that save people time or reduce the noise so they can make informed decisions.</p>
+    <p>Away from the keyboard, I like hiking, surfing, reading and training in the gym. I also enjoy traveling and photography.</p></div>
+</section>
 
-				<!-- Nav -->
-					<nav id="nav">
-						<ul class="links">
-							<li class="active"><a href="index.html">Projects</a></li>
-							<li><a href="elements.html">Bio & Personal</a></li>
-						</ul>
-						<ul class="icons">
-							<li><a href="https://www.linkedin.com/in/dan-ellsworth-8442784b/" class="icon brands fa-linkedin"><span class="label">Linkedin</span></a></li>
-							<li><a href="https://github.com/danellsworth" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
-						</ul>
-					</nav>
+<style>
+.end{padding-block:clamp(56px,8vw,110px) 36px}
+.end h2{font-size:clamp(36px,6vw,76px);letter-spacing:-.035em}
+.end .mail{display:inline-block;margin:22px 0 clamp(48px,7vw,90px);font-size:clamp(20px,2.6vw,32px);font-weight:500;overflow-wrap:anywhere}
+.end nav{display:flex;flex-wrap:wrap;gap:6px 32px;border-top:1px solid color-mix(in srgb,var(--on) 35%,transparent);padding-top:14px}
+.end nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
+</style>
+<footer class="field" id="contact"><div class="wrap end">
+  <h2>Have some data that needs explaining?</h2>
+  <a class="mail" href="mailto:danellsworth23@gmail.com">danellsworth23@gmail.com</a>
+  <nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/dan-ellsworth-8442784b/">LinkedIn</a><a href="https://github.com/danellsworth">GitHub</a><a href="resume.pdf">Résumé</a><a href="#top">Back to top</a></nav>
+</div></footer>
 
-				<!-- Main -->
-					<div id="main">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+/* ---------- Content: edit this to change the site ---------- */
+const PROJECTS=[
+ {id:'quant',name:'Quant.ai',short:'Quant.ai',year:'Mobile app',url:'https://play.google.com/store/apps/details?id=com.DanEllsworth.stock_predictions_app',cta:'See the app',
+  field:'#5fd9e2',on:'#101a33',accent:'#5a22e8',
+  text:'A mobile app that turns market data into plain-language insight. It charts stock trends, and a built-in assistant explains the concepts behind them.',
+  cap:'A stock’s price history, then the range the forecast allows. The further out, the wider the range.'},
+ {id:'games',name:'MLB game prediction',short:'Game prediction',year:'2021',url:'https://github.com/danellsworth/MLB_PredictiveModel/blob/main/MLB%20Predictive%20Model%20.ipynb',cta:'See the model',
+  field:'#17643a',on:'#ffffff',accent:'#ffb27d',
+  text:'A model that predicts who wins an MLB game from team and player statistics. The focus was on feature engineering.',
+  cap:'Each dot is one game, placed by predicted winner. Toss-ups land in center field, safer picks near the foul lines.'},
+ {id:'spend',name:'MLB team spending',short:'Team spending',year:'2020',url:'https://github.com/danellsworth/MoneyBall/blob/master/Project2%20-%20Moneyball.ipynb',cta:'See the analysis',
+  field:'#a33b1c',on:'#ffffff',accent:'#ffd76a',
+  text:'Which teams buy wins, and which find them cheaply? Inspired by Moneyball, this measures how efficiently MLB teams spend their payroll.',
+  cap:'Each dot is one team’s season. Dots above the line won more than their payroll would predict.'},
+ {id:'tweets',name:'Tweet sentiment and stocks',short:'Tweet sentiment',year:'2020',url:'https://github.com/danellsworth/FinancialAnalysis/blob/master/Financial%20Sentiment%20Analysis.ipynb',cta:'See the analysis',
+  field:'#f7bfd0',on:'#16203a',accent:'#1b4fd1',
+  text:'Does the mood on Twitter move with the market? I tracked how people tweeted about companies and compared it with their stock prices.',
+  cap:'Each dot is one tweet. Positive tweets stack up and negative ones stack down, with the stock price drawn over them.'},
+ {id:'sun',name:'NASA solar flares',short:'Solar flares',year:'2019',url:'https://github.com/danellsworth/SolarFlares/blob/master/Project1.ipynb',cta:'See the data',
+  field:'#9c130c',on:'#fff3d0',accent:'#ffd23f',
+  text:'I scraped solar flare records from NASA and SpaceWeatherLive.com and combined them into one dataset, to study the most significant events.',
+  cap:'Each streak is one flare. The longer the streak, the stronger the flare.'}
+];
 
-						<!-- Featured Post -->
-							<article class="post featured">
-								<a href="https://play.google.com/store/apps/details?id=com.DanEllsworth.stock_predictions_app&hl=en_US&pli=1" class="image featured-compact"><img src="Quant.ai.png" alt="" /></a>
-								<header class="major">
-									<h3><a href="https://play.google.com/store/apps/details?id=com.DanEllsworth.stock_predictions_app&hl=en_US&pli=1">Quant.ai Mobile Application</a></h3>
-								</header>
-								<p>Mobile application that simplifies financial analytics by transforming market data into accessible insights using AI and machine learning techniques. Features include stock trend analysis, visual data representations, and an AI assistant that explains market concepts in plain language—a practical project developed to explore the intersection of finance and artificial intelligence.</p>	
-								<p>Skills Used: Flutter, Dart, Machine Learning, LLM Integration, Financial Analysis, Mobile Development</p>	
-								<ul class="actions special">
-									<li><a href="https://play.google.com/store/apps/details?id=com.DanEllsworth.stock_predictions_app&hl=en_US&pli=1" class="button large">Check It Out</a></li>
-								</ul>
-							</article>
+/* ---------- Page ---------- */
+const $=id=>document.getElementById(id), root=document.documentElement;
+$('list').innerHTML=PROJECTS.map((p,i)=>`<li><h3><button id="b-${p.id}" aria-expanded="false" aria-controls="m-${p.id}" data-i="${i}">${p.name}<span>${p.year}</span></button></h3>
+ <div class="more" id="m-${p.id}"><div><p>${p.text}</p><a class="go" href="${p.url}">${p.cta}</a></div></div></li>`).join('');
 
-						<!-- Posts -->
-							<section class="posts">
-								<article>
-									<header>
-										<span class="date">2020 - Coding Project</span>  
-										<h2><a href="https://github.com/danellsworth/MoneyBall/blob/master/Project2%20-%20Moneyball.ipynb">MLB Team Spending Analysis</a></h2>
-									</header>
-									<a href="https://github.com/danellsworth/MoneyBall/blob/master/Project2%20-%20Moneyball.ipynb" class="image fit"><img src="baseballskyview.jfif" alt="" /></a>
-									<p>Inspired by Michael Lewis's <u>Moneyball</u>, this project analyzes MLB team spending efficiency through statistical modeling and data analysis.</p>	
-									<p>Skills Used: SQL Lite, Data Science, Python, Statistical Analysis</p>	
-									<ul class="actions special">
-										<li><a href="https://github.com/danellsworth/MoneyBall/blob/master/Project2%20-%20Moneyball.ipynb" class="button">Check It Out</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<span class="date">2021 - Coding Project</span>  
-										<h2><a href="https://github.com/danellsworth/MLB_PredictiveModel/blob/main/MLB%20Predictive%20Model%20.ipynb">MLB Game Outcome Prediction</a></h2>
-									</header>
-									<a href="https://github.com/danellsworth/MLB_PredictiveModel/blob/main/MLB%20Predictive%20Model%20.ipynb" class="image fit"><img src="wrigleyfield.jpg" alt="" /></a>
-									<p>Machine learning model that predicts MLB game winners using team and player statistics with a focus on feature engineering and predictive modeling techniques.</p>	
-									<p>Skills Used: Machine Learning, Feature Engineering, Python, Data Science, Predictive Modeling</p>	
-									<ul class="actions special">
-										<li><a href="https://github.com/danellsworth/MLB_PredictiveModel/blob/main/MLB%20Predictive%20Model%20.ipynb" class="button">Check It Out</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<span class="date">2019 - Coding Project</span>  
-										<h2><a href="https://github.com/danellsworth/SolarFlares/blob/master/Project1.ipynb">NASA Solar Flare Project</a></h2>
-									</header>
-									<a href="https://github.com/danellsworth/SolarFlares/blob/master/Project1.ipynb" class="image fit"><img src="cmevflare.png" alt="" /></a>
-									<p>Scraped and combined data from <a href="http://cdaw.gsfc.nasa.gov/CME_list/radio/waves_type2.html">NASA</a> and <a href="https://www.spaceweatherlive.com/en/solar-activity/top-50-solar-flares">SpaceWeatherLive.com</a> to record and analyze significant solar flare occurrences.</p>	
-									<p>Skills Used: Web Scraping, Data Cleaning, Python, Data Science, Plotting</p>
-									<ul class="actions special">
-										<li><a href="https://github.com/danellsworth/SolarFlares/blob/master/Project1.ipynb" class="button">Check It Out</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<span class="date">2020 - Coding Project</span>
-										<h2><a href="https://github.com/danellsworth/FinancialAnalysis/blob/master/Financial%20Sentiment%20Analysis.ipynb">Tweet Financial Sentiment Analysis</a></h2>
-									</header>
-									<a href="https://github.com/danellsworth/FinancialAnalysis/blob/master/Financial%20Sentiment%20Analysis.ipynb" class="image fit"><img src="algotrading.jpeg" alt="" /></a>
-									<p>Analyzed company sentiment trends on Twitter and compared these trends to corresponding stock price movements using machine learning.</p>	
-									<p>Skills Used: Machine Learning, Text Analysis, Natural Language Processing, Financial Analysis, Python</p>	
-									<ul class="actions special">
-										<li><a href="https://github.com/danellsworth/FinancialAnalysis/blob/master/Financial%20Sentiment%20Analysis.ipynb" class="button">Check It Out</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<span class="date">2019 - Internship Experience</span>
-										<h2><a href="http://canterburyroll.canterbury.ac.nz/">University of Canterbury (NZ) Canterbury Roll</a></h2>
-									</header>
-									<a href="http://canterburyroll.canterbury.ac.nz/" class="image fit"><img src="UCArtsLab.PNG" alt="" /></a>
-									<p>Developed a data visualization component for the Canterbury Roll, an ancient historical text, at the University of Canterbury's Arts Lab.</p>	
-									<p>Note: I worked on a phase of this project that has not been published yet.</p>
-									<ul class="actions special">
-										<li><a href="http://canterburyroll.canterbury.ac.nz/" class="button">Check It Out</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<span class="date">2019 - Coding Project</span>
-										<h2><a href="https://louisianacoastalrestoration.github.io/">Louisiana Coastal Restoration</a></h2>
-									</header>
-									<a href="https://louisianacoastalrestoration.github.io/" class="image fit"><img src="CoastalErosion.jpg" alt="" /></a>
-									<p>Developed a systematic approach to coastal protection by identifying optimal tree planting locations using geospatial analysis and graph theory.</p>
-									<p>Skills Used: Geospatial Data, Matplotlib, Shapefiles, Mapping, Graph Theory</p>
-									<ul class="actions special">
-										<li><a href="https://louisianacoastalrestoration.github.io/" class="button">Check It Out</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<span class="date">2019 - Writing Sample</span>
-										<h2><a href="https://app.box.com/embed/s/dmnyi8epfqnler0bat2vozem4qtv4et2?sortColumn=date&view=list">Modern Space Race: Rocket Billionaires Explore the Final Frontier</a></h2>
-									</header>
-									<a href="https://app.box.com/embed/s/dmnyi8epfqnler0bat2vozem4qtv4et2?sortColumn=date&view=list" class="image fit"><img src="moon astronaut.jfif" alt="" /></a>
-									<p>An analysis of how Jeff Bezos and Elon Musk are inspiring a new generation of space exploration visionaries.</p>
-									<ul class="actions special">
-										<li><a href="https://app.box.com/embed/s/dmnyi8epfqnler0bat2vozem4qtv4et2?sortColumn=date&view=list" class="button">Full Story</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<span class="date">2020 - Writing Sample</span>
-										<h2><a href="https://app.box.com/embed/s/ij5jcnb9r9c20irarki9pyk805cnirw6">GDP: Reevaluating the World's Most Powerful Number</a></h2>
-									</header>
-									<a href="https://app.box.com/embed/s/ij5jcnb9r9c20irarki9pyk805cnirw6" class="image fit"><img src="plantingimage.jfif" alt="" /></a>
-									<p>An examination of economic growth metrics and their limitations, written during the COVID-19 pandemic.</p>
-									<ul class="actions special">
-										<li><a href="https://app.box.com/embed/s/ij5jcnb9r9c20irarki9pyk805cnirw6" class="button">Full Story</a></li>
-									</ul>
-								</article>
-								
-							</section>
+/* ---------- Charts: every layout places the same 420 dots ----------
+   The dots are physical. Each one has a home in the current chart and springs back to it,
+   but a visitor can push them aside, pick up a handful and throw them. Lines, labels and
+   colors are worked out from where the dots are right now, so every chart answers back. */
+let now=0,draw=()=>{};
+if(self.d3){
+const N=420,P=[];
+const rand=seed=>()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const label=(g,x,y,s,a='start')=>g.append('text').attr('x',x).attr('y',y).attr('text-anchor',a).text(s);
+const line=(g,pts,w=2,dash)=>g.append('path').attr('d',d3.line().curve(d3.curveMonotoneX)(pts)).attr('fill','none').attr('stroke','var(--on)').attr('stroke-width',w).attr('stroke-dasharray',dash||null).attr('stroke-linecap','round');
+const tint=(a,f)=>{if(a.f!==f){a.f=f;a.el.setAttribute('fill',f)}};
+const fade=(a,o)=>{if(a.o!==o){a.o=o;a.el.setAttribute('opacity',o)}};
 
-						<!-- Footer -->
-							
-					</div>
+/* Each layout returns its dots, its labels (note) and a live() that recomputes the chart from the dots.
+   live(dt, quiet): quiet is true while dots are still flying in, so it reads their homes instead. */
+const LAYOUT={
+ quant(W,H,p){
+  const h=[9,10,9,11,12,12,14,13,15,16,15,17,16,14,13,11,10,8,9,10,11,10,12,12,13,12],sx=W/38,sy=Math.min(sx*1.3,(H-60)/23),y0=H-30,d=[];let today=12;
+  h.forEach((n,c)=>{for(let k=0;k<n;k++)d.push({x:(c+.5)*sx,y:y0-(k+.5)*sy,r:sx*(k===n-1?.46:.34),f:p.on,o:k===n-1?1:.42,k:'h'})});
+  for(let j=0;j<12;j++){const m=Math.floor(j/2);for(let k=-m;k<=m;k++)d.push({x:(j+26.5)*sx,y:y0-(12+j*.42+k-.5)*sy,r:sx*(k?.34:.46),f:p.accent,o:k?.75:1,k:'f',j,n:k})}
+  return{d,note(g){line(g,[[26*sx,y0+6],[26*sx,y0-20*sy]],1.5,'3 5');label(g,26*sx-8,y0+22,'Today','end');label(g,26*sx+8,y0+22,'Forecast')},
+   // The price is whichever dot is highest in each column, and the forecast starts from today's price.
+   live(dt,quiet){if(quiet)return;const top=[];
+    for(const a of P)if(a.k==='h'){const c=Math.floor(a.x/sx);if(c>=0&&c<26&&(!top[c]||a.y<top[c].y))top[c]=a}
+    const is=new Set(top);
+    for(const a of P)if(a.k==='h'){const t=is.has(a);fade(a,t?1:.42);a.tr=sx*(t?.46:.34)}
+    today+=((top[25]?clamp((y0-top[25].y)/sy+.5,2,14):2)-today)*Math.min(1,dt*7);
+    for(const a of P)if(a.k==='f')a.hy=y0-(today+a.j*.42+a.n-.5)*sy}}},
+ spend(W,H,p){
+  const R=rand(11),g1=()=>(R()+R()+R()+R()-2)*1.1,L=8,B=H-34,X=v=>L+v*(W-L-8),Y=v=>B-v*(B-34),d=[],trend=x=>.3+x*.42;let fit;
+  for(let i=0;i<N;i++){const star=i%30===7,x=star?.08+R()*.16:Math.min(.98,Math.max(.03,.08+Math.pow(R(),1.5)*.85+g1()*.04));
+   d.push({x:X(x),y:Y(Math.min(.97,Math.max(.03,trend(x)+(star?.3+g1()*.07:g1()*.2)))),r:Math.max(2.4,W/(star?70:125)),f:star?p.accent:p.on,o:star?1:.62})}
+  return{d,note(g){line(g,[[X(0),B],[X(1),B]],1.5);fit=line(g,[[X(0),Y(.3)],[X(1),Y(.72)]],2.5);
+    label(g,X(0),16,'More wins');label(g,X(1),B+24,'Bigger payroll','end');const t=label(g,X(.04),Y(.86),'One team, spending little and winning');t.style('fill',p.accent).style('font-weight',700)},
+   // A real least-squares fit through every dot that is inside the plot right now.
+   live(dt,quiet){let n=0,sx=0,sy=0,sxx=0,sxy=0;
+    for(const a of P)if(a.on){const x=quiet?a.hx:a.x,y=quiet?a.hy:a.y;if(x>=L&&x<=W&&y>=0&&y<=B){n++;sx+=x;sy+=y;sxx+=x*x;sxy+=x*y}}
+    const den=n*sxx-sx*sx;if(n<3||den<1)return;const b=(n*sxy-sx*sy)/den,c=(sy-b*sx)/n;
+    fit.attr('d',`M${X(0)},${(c+b*X(0)).toFixed(1)}L${X(1)},${(c+b*X(1)).toFixed(1)}`)}}},
+ games(W,H,p){
+  const cx=W/2,cy=H-14,R=Math.min(H-54,W*.7),r0=R*.36,st=(R-r0)/23,d=[];let ta,th,was=-1;
+  for(let k=0;k<30;k++)for(let c=0;c<25;c++){const n=Math.round(22.5*Math.exp(-((c-12.8)**2)/150));if(k<n&&d.length<N){const a=(c-12)*3.55*Math.PI/180,q=r0+(k+.5)*st;d.push({x:cx+Math.sin(a)*q,y:cy-Math.cos(a)*q,r:Math.min(st*.42,r0*.026),f:c<12?p.accent:p.on,o:.95})}}
+  return{d,note(g){const s=Math.SQRT1_2,b=R*.23;line(g,[[cx-R*s,cy-R*s],[cx,cy],[cx+R*s,cy-R*s]],2).attr('d',`M${cx-R*s},${cy-R*s}L${cx},${cy}L${cx+R*s},${cy-R*s}`);
+    g.append('path').attr('d',`M${cx},${cy}l${b*s},${-b*s}l${-b*s},${-b*s}l${-b*s},${b*s}Z`).attr('fill',p.accent).attr('stroke',p.on).attr('stroke-width',2);
+    label(g,cx,cy-R-16,'Toss-up','middle');ta=label(g,Math.max(0,cx-R*s),cy-R*s-14,'');th=label(g,Math.min(W,cx+R*s),cy-R*s-14,'','end')},
+   // A game's side of the field is its predicted winner, so a dot carried across changes sides.
+   live(dt,quiet){let n=0,all=0;
+    for(const a of P)if(a.on){const away=(quiet?a.hx:a.x)<cx-1;all++;if(away)n++;if(!quiet)tint(a,away?p.accent:p.on)}
+    if(n!==was){was=n;ta.text(n+' away wins');th.text(all-n+' home wins')}}}},
+ sun(W,H,p){
+  const R=rand(5),m=Math.min(W,H),q=m*.27,cx=W/2,cy=H*.52,d=[];let top=H,lab;
+  for(let i=0;i<268;i++){const a=i*2.39996,k=Math.sqrt((i+.5)/268);d.push({x:cx+Math.cos(a)*q*k,y:cy+Math.sin(a)*q*k,r:m*.0115,f:k>.86?'#ff9a3d':k>.6?'#ffb636':p.accent,o:1})}
+  const big={3:17,11:10,19:13,26:8};
+  for(let s=0;s<32&&d.length<N;s++){const n=big[s]||2+Math.floor(R()*R()*5),a0=-1.05+s*Math.PI/16;for(let k=0;k<n&&d.length<N;k++){const a=a0+k*k*.0016,z=q+m*(.022+k*.0128),o={x:cx+Math.cos(a)*z,y:cy+Math.sin(a)*z,r:m*(big[s]?.0098:.0075)*(1-k/n*.45),f:big[s]?p.accent:'#ff9a3d',o:1};d.push(o);if(s===3){top=Math.min(top,o.y);o.tip=k===n-1}}}
+  // center: thrown dots fall back toward the sun instead of toward the ground.
+  return{d,center:{x:cx,y:cy},note(g){lab=label(g,0,0,'Strongest flare').style('font-weight',700)},
+   // The label belongs to whichever dot is furthest from the sun.
+   live(dt,quiet){let far,fz=-1;
+    for(const a of P)if(a.on){const z=quiet?+!!a.tip:(a.x-cx)**2+(a.y-cy)**2;if(z>fz){fz=z;far=a}}
+    if(far.tip)lab.attr('text-anchor','end').attr('x',Math.min(far.hx+6,W)).attr('y',top-16);
+    else lab.attr('text-anchor','middle').attr('x',clamp(far.x,56,W-56)).attr('y',far.y<34?far.y+26:far.y-14)}}},
+ tweets(W,H,p){
+  const D=28,sx=W/D,sy=Math.min(sx*1.05,(H-54)/27),y0=H/2+6,d=[],w=i=>8+5*Math.sin(i/4+.4);let halo,price;
+  for(let i=0;i<D;i++){const u=Math.round(w(i));for(let k=0;k<15;k++){const up=k<u,n=up?k:k-u;d.push({x:(i+.5)*sx,y:up?y0-(n+.9)*sy:y0+(n+.9)*sy,r:Math.min(sx,sy)*.4,f:up?p.accent:'#c2183c',o:.9})}}
+  return{d,note(g){halo=line(g,[[0,y0],[W,y0]],9).attr('stroke',p.field);price=line(g,[[0,y0],[W,y0]],4);label(g,0,14,'Positive tweets');label(g,0,H-6,'Negative tweets')},
+   // A tweet is positive if it sits above the middle. The price follows each day's balance, a day or two late.
+   live(dt,quiet){const net=new Array(D).fill(0);
+    for(const a of P)if(a.on){const up=(quiet?a.hy:a.y)<y0,c=Math.floor((quiet?a.hx:a.x)/sx);if(c>=0&&c<D)net[c]+=up?1:-1;if(!quiet)tint(a,up?p.accent:'#c2183c')}
+    const v=net.map(n=>clamp(n,-15,15)/2-.5),s=v.map((_,i)=>(v[Math.max(0,i-1)]+2*v[i]+v[Math.min(D-1,i+1)])/4);
+    const path=d3.line().curve(d3.curveMonotoneX)(s.map((_,i)=>{const t=Math.max(0,i-1.6),a=Math.floor(t);return[(i+.5)*sx,y0-(s[a]+(s[Math.min(D-1,a+1)]-s[a])*(t-a))*sy*.8]}));
+    halo.attr('d',path);price.attr('d',path)}}}
+};
 
-				<!-- Footer -->
-					<footer id="footer">
-						<section class="split contact">
-							<section class="alt">
-								<h3>Resume</h3>
-								<p><a href="https://app.box.com/embed/s/n6a86zlmfuja9wv6f2jg9furw2391ip7?sortColumn=date&view=list">(Click Here)</a></p>
-							</section>
-							<section>
-								<h3>Address</h3>
-								<p>2331 Magazine St #7<br />
-								New Orleans, LA 70130</p>
-							</section>
-							<section>
-								<h3>Phone</h3>
-								<p><a href="#">(224) 766-1296</a></p>
-							</section>
-							<section>
-								<h3>Email</h3>
-								<p><a href="#">dellsworth1@tulane.edu</a></p>
-							</section>
-							<section>
-								<h3>Social</h3>
-								<ul class="icons alt">
-									<li><a href="https://www.linkedin.com/in/dan-ellsworth-8442784b/" class="icon brands alt fa-linkedin"><span class="label">LinkedIn</span></a></li>
-									<li><a href="https://github.com/danellsworth" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
-								</ul>
-							</section>
-						</section>
-					</footer>
+/* ---------- Drawing and physics ---------- */
+const svg=d3.select('#viz'),el=svg.node(),dots=svg.append('g'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+const K=70,C=14,G=1500;          // spring home, its damping, gravity (px/s²)
+const REACH=48,PUSH=1700;        // how far the cursor parts the dots, and how hard
+const HAND=64,MOST=60;           // how far a press reaches, and the most dots it picks up
+const ptr={x:0,y:0,vx:0,vy:0,t:0,t0:0,far:0,in:false,down:false,touch:false,timer:0,held:[]};
+let notes,cur,raf=0,last=0,quietUntil=0;
+const put=a=>{a.el.setAttribute('cx',a.x.toFixed(1));a.el.setAttribute('cy',a.y.toFixed(1));if(a.r!==a.drawn){a.drawn=a.r;a.el.setAttribute('r',a.r.toFixed(2))}};
+const wake=()=>{if(!raf&&!calm.matches){last=performance.now();raf=requestAnimationFrame(tick)}};
 
-				<!-- Copyright -->
-					<div id="copyright">
-						<ul><li>&copy; Untitled</li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li></ul>
-					</div>
+draw=move=>{
+ const W=el.clientWidth,H=el.clientHeight,p=PROJECTS[now];if(!W||!H)return;
+ svg.attr('viewBox',`0 0 ${W} ${H}`);
+ cur=LAYOUT[p.id](W,H,p);const d=cur.d,go=move&&!calm.matches,t=performance.now();
+ while(d.length<N)d.push({...d[(d.length*7)%d.length],o:0,off:1,k:0,tip:0});   // spare dots hide behind others
+ if(!P.length)for(let i=0;i<N;i++)P.push({el:dots.append('circle').attr('fill',p.on).attr('opacity',.3).node(),x:(i*137)%W,y:(i*89)%H,vx:0,vy:0,r:2,f:p.on,o:.3});
+ P.forEach((a,i)=>{const e=d[i];
+  Object.assign(a,{hx:e.x,hy:e.y,tr:e.r,on:!e.off,k:e.k,j:e.j,n:e.n,tip:e.tip,held:false,free:0,wake:go?t+i*.7:0});
+  tint(a,e.f);fade(a,e.o);if(!go){a.x=a.hx;a.y=a.hy;a.vx=a.vy=0;a.r=a.tr}put(a)});
+ ptr.held=[];quietUntil=go?t+1300:0;
+ if(notes)notes.remove();
+ notes=svg.append('g').attr('aria-hidden','true').attr('opacity',go?0:1);cur.note(notes);
+ if(go)notes.transition().delay(900).duration(350).attr('opacity',1);
+ cur.live(0,go);wake();
+};
 
-			</div>
+function tick(t){
+ const dt=Math.max(.001,Math.min(.033,(t-last)/1000)),quiet=t<quietUntil,sun=cur.center,hover=ptr.in&&!ptr.down;last=t;
+ let busy=false,near=0;
+ for(const a of P){
+  let ax=0,ay=0;
+  if(a.held){ax=(ptr.x+a.ox-a.x)*260-a.vx*26;ay=(ptr.y+a.oy-a.y)*260-a.vy*26}            // carried
+  else if(t<a.free){                                                                      // thrown: falls until it is back level with its home
+   if(sun){const dx=sun.x-a.x,dy=sun.y-a.y,z=Math.hypot(dx,dy)||1;ax=dx/z*G;ay=dy/z*G;
+    if(t>a.min&&a.vx*dx+a.vy*dy>0&&z<=Math.hypot(a.hx-sun.x,a.hy-sun.y))a.free=0}
+   else{ay=G;if(t>a.min&&a.vy>0&&a.y>=a.hy)a.free=0}
+   ax-=a.vx*.25;ay-=a.vy*.25}
+  else if(t>=a.wake){ax=(a.hx-a.x)*K-a.vx*C;ay=(a.hy-a.y)*K-a.vy*C}                       // at rest: spring home
+  if(hover&&a.on){const dx=a.x-ptr.x,dy=a.y-ptr.y,z=Math.hypot(dx,dy)||1;
+   if(z<HAND)near++;if(z<REACH){const f=(1-z/REACH)*PUSH;ax+=dx/z*f;ay+=dy/z*f}}
+  a.vx+=ax*dt;a.vy+=ay*dt;a.x+=a.vx*dt;a.y+=a.vy*dt;
+  a.r=Math.abs(a.r-a.tr)>.02?a.r+(a.tr-a.r)*Math.min(1,dt*9):a.tr;
+  put(a);
+  if(a.vx*a.vx+a.vy*a.vy>1||Math.abs(a.x-a.hx)+Math.abs(a.y-a.hy)>.4||a.r!==a.tr)busy=true;
+ }
+ if(!quiet)cur.live(dt,false);
+ const c=ptr.down?(ptr.held.length?'grabbing':''):near?'grab':'';if(el.style.cursor!==c)el.style.cursor=c;
+ raf=busy||quiet||ptr.in||ptr.down?requestAnimationFrame(tick):0;
+}
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+/* ---------- Hands on the data: nothing on the page mentions this ---------- */
+const here=e=>{const b=el.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,t=performance.now(),dt=Math.max(.008,(t-ptr.t)/1000);
+ ptr.vx=ptr.vx*.4+(x-ptr.x)/dt*.6;ptr.vy=ptr.vy*.4+(y-ptr.y)/dt*.6;ptr.far+=Math.abs(x-ptr.x)+Math.abs(y-ptr.y);
+ ptr.x=x;ptr.y=y;ptr.t=t;ptr.touch=e.pointerType==='touch'};
+const grab=()=>{ptr.down=true;quietUntil=0;
+ ptr.held=P.filter(a=>a.on).map(a=>[Math.hypot(a.x-ptr.x,a.y-ptr.y),a]).filter(c=>c[0]<HAND).sort((a,b)=>a[0]-b[0]).slice(0,MOST).map(c=>c[1]);
+ for(const a of ptr.held){a.held=true;a.ox=(a.x-ptr.x)*.45;a.oy=(a.y-ptr.y)*.45}
+ wake()};
+const drop=pop=>{const t=performance.now(),still=t-ptr.t>90,vx=still?0:clamp(ptr.vx,-2600,2600),vy=still?0:clamp(ptr.vy,-2600,2600),thrown=Math.hypot(vx,vy)>260;
+ for(const a of ptr.held){a.held=false;a.vx=vx*(.8+Math.random()*.4)+(Math.random()-.5)*90;a.vy=vy*(.8+Math.random()*.4)+(Math.random()-.5)*90;a.free=thrown?t+3200:0;a.min=t+160}
+ ptr.held=[];ptr.down=false;
+ if(pop)for(const a of P)if(a.on){const dx=a.x-ptr.x,dy=a.y-ptr.y,z=Math.hypot(dx,dy)||1;if(z<100){const f=(1-z/100)*1000;a.vx+=dx/z*f;a.vy+=dy/z*f}}   // a quick tap scatters them
+ wake()};
+el.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'){here(e);ptr.in=true;wake()}});
+el.addEventListener('pointerleave',()=>{ptr.in=false});
+el.addEventListener('pointermove',e=>{here(e);if(ptr.timer&&ptr.far>8){clearTimeout(ptr.timer);ptr.timer=0}wake()});   // a moving finger is scrolling, so leave it alone
+el.addEventListener('pointerdown',e=>{if(calm.matches||e.button)return;here(e);ptr.vx=ptr.vy=ptr.far=0;ptr.t0=ptr.t;
+ if(ptr.touch)ptr.timer=setTimeout(()=>{ptr.timer=0;grab()},230);else{el.setPointerCapture(e.pointerId);grab()}});
+const up=e=>{if(calm.matches)return;const tap=e.type==='pointerup'&&ptr.far<8&&performance.now()-ptr.t0<300;
+ if(ptr.timer){clearTimeout(ptr.timer);ptr.timer=0}
+ if(ptr.down||tap)drop(tap)};
+el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+el.addEventListener('touchmove',e=>{if(ptr.down)e.preventDefault()},{passive:false});   // once dots are held, the finger carries them instead of scrolling
+el.addEventListener('contextmenu',e=>{if(ptr.touch)e.preventDefault()});
 
-	</body>
+let w=0,h=0;const ro=new ResizeObserver(()=>{if(w&&(el.clientWidth!==w||el.clientHeight!==h))draw(false);w=el.clientWidth;h=el.clientHeight});ro.observe(el);
+}
+
+function show(i,move=true){
+ now=i;const p=PROJECTS[i];
+ for(const k of['field','on','accent'])root.style.setProperty('--'+k,p[k]);
+ document.querySelectorAll('.list li').forEach((li,j)=>{li.classList.toggle('open',j===i);li.querySelector('button').setAttribute('aria-expanded',j===i)});
+ $('cap').textContent=p.cap+' Drawn with sample data.';
+ draw(move);
+}
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(+b.dataset.i);if(innerWidth<=900)setTimeout(()=>b.scrollIntoView({block:'nearest'}),480)});
+show(0);
+
+/* ---------- Skills: edit this to change the section ----------
+   Three steps, in the order data moves through them, each with the tools used there.
+   Nothing here names a project, an employer or a date, so it only needs editing when
+   a tool is worth adding or dropping. */
+const STEPS=[
+ {name:'Organize',line:'Data engineering: warehouses and the pipelines that feed them',from:'mess',to:'grid',
+  tools:['Databricks','Apache Spark','Delta Lake','Unity Catalog','BigQuery','Snowflake','Azure Data Factory','Apache Airflow','dbt','Data modeling']},
+ {name:'Model',line:'AI and ML: forecasting models and LLM products',from:'grid',to:'trend',
+  tools:['LLMs','RAG','AI agents','LangGraph','LangChain','OpenAI','Microsoft Foundry','Pinecone','MLflow','TensorFlow','scikit-learn','SparkML']},
+ {name:'Deliver',line:'BI and apps: dashboards and the apps around them',from:'trend',to:'bars',
+  tools:['Power BI','React','D3.js','FastAPI','Databricks Apps','Docker','Flutter/Dart']}
+];
+const ALWAYS=['Python','SQL','Azure','GCP','CI/CD'];
+
+/* The small chart above each step is the same 40 dots, drawn four ways. A step starts from
+   the picture before it and ends on its own: a mess becomes a table, the table a forecast,
+   the forecast a chart. */
+const FN=40;let seed=7;const R=()=>(seed=seed*16807%2147483647)/2147483647;
+const FORM={
+ mess:Array.from({length:FN},()=>({x:16+R()*208,y:12+R()*86,r:2.4+R()*2})),
+ grid:Array.from({length:FN},(_,i)=>({x:50+i%8*20,y:15+(i>>3)*20,r:3.4})),
+ trend:Array.from({length:FN},(_,i)=>({x:14+i*212/39,y:94-i*1.85+(i<29?(R()-.5)*24:0),r:3.2,hi:i>=29})),
+ bars:[2,3,5,4,6,7,5,8].flatMap((n,c)=>Array.from({length:n},(_,k)=>({x:36+c*24,y:98-k*11.5,r:4.6,hi:c===7})))
+};
+const still=matchMedia('(prefers-reduced-motion:reduce)'),moves=!!(self.d3&&self.IntersectionObserver)&&!still.matches;
+const esc=s=>s.replace(/&/g,'&amp;'),chip=t=>`<li>${t}</li>`;
+$('steps').innerHTML=STEPS.map((s,i)=>`<article class="step"><div class="fig" data-s="${i}"><svg viewBox="0 0 240 110" aria-hidden="true">${s.to==='trend'?`<path d="M14,94L166,41.3"${moves?' opacity="0"':''}/>`:''}${FORM[moves?s.from:s.to].map(d=>`<circle cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="${d.r.toFixed(1)}"${d.hi?' class="hi"':''}/>`).join('')}</svg></div>
+ <h3 data-s="${i}"><i>${i+1}</i>${esc(s.name)}<span>${s.line}</span></h3>
+ <ul class="tools">${s.tools.map(chip).join('')}</ul></article>`).join('');
+$('every').innerHTML=`In every step<ul class="tools">${ALWAYS.map(chip).join('')}</ul>`;
+
+// Plays a step's chart: the dots go back to the picture before it, then settle into its own.
+const ran=[];
+const play=(i,wait=0)=>{const t=performance.now();if(!moves||t-(ran[i]??-1e4)<1400)return;ran[i]=t+wait;
+ const a=FORM[STEPS[i].from],b=FORM[STEPS[i].to],g=d3.select($('steps').children[i]);
+ g.select('path').interrupt().attr('opacity',0).transition().delay(wait+1000).duration(400).attr('opacity',1);
+ g.selectAll('circle').interrupt().attr('cx',(_,j)=>a[j].x).attr('cy',(_,j)=>a[j].y).attr('r',(_,j)=>a[j].r).classed('hi',(_,j)=>!!a[j].hi)
+  .transition().delay((_,j)=>wait+260+j*9).duration(700).ease(d3.easeCubicInOut)
+  .on('start',function(_,j){this.classList.toggle('hi',!!b[j].hi)})
+  .attr('cx',(_,j)=>b[j].x).attr('cy',(_,j)=>b[j].y).attr('r',(_,j)=>b[j].r)};
+
+// Pointing at a step, or tapping it, plays its chart again.
+$('steps').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)play(+b.dataset.s)});
+$('steps').addEventListener('pointerover',e=>{const b=e.pointerType==='mouse'&&e.target.closest('[data-s]');if(b)play(+b.dataset.s)});
+// Each chart waits on its "before" picture until it scrolls into view. Side by side, they play in order.
+if(moves){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);play(+e.target.dataset.s,innerWidth>=900?e.target.dataset.s*550:0)}}),{threshold:.6});document.querySelectorAll('.fig').forEach(f=>io.observe(f))}
+}
+</script>
+</body>
 </html>
